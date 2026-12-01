@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waffle Master · Mohamed El-Aidy</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="portfolio.css">
+</head>
+<body class="gallery-page">
+<header class="gallery-nav wrap">
+  <a href="index.html#work">All projects</a>
+  <a href="assets/cv.pdf" download>Download CV</a>
+</header>
+<main>
+  <h1 class="gallery-title wrap">Waffle Master</h1>
+  <section class="project wrap" id="waffle">
+<div class="phead">
+<div><h2 class="project-logo"><img alt="Waffle Master logo" src="assets/waffle-brand-chip.png"/></h2></div>
+<div class="meta"><small>CATEGORY</small><p>Food &amp; Beverage · Social Media Design · Brand Visuals</p></div>
+
+</div>
+<div class="sub">SELECTED BRAND &amp; SOCIAL MEDIA VISUALS</div>
+<button aria-label="Open Waffle Master cover fullscreen" class="media-card waffle-cover lightbox-trigger" data-src="assets/waffle-cover.webp">
+<img alt="Waffle Master brand cover visual" loading="lazy" src="assets/waffle-cover.webp"/>
+<span>BRAND COVER</span>
+</button>
+<div class="waffle-verticals">
+<button aria-label="Open Waffle Master waffle visual fullscreen" class="media-card lightbox-trigger" data-src="assets/waffle-waffle.webp">
+<img alt="Waffle Master waffle social media visual" loading="lazy" src="assets/waffle-waffle.webp"/>
+<span>WAFFLE VISUAL</span>
+</button>
+<button aria-label="Open Waffle Master pizza visual fullscreen" class="media-card lightbox-trigger" data-src="assets/waffle-pizza.webp">
+<img alt="Waffle Master pizza social media visual" loading="lazy" src="assets/waffle-pizza.webp"/>
+<span>PIZZA VISUAL</span>
+</button>
+</div>
+<div class="waffle-logo-wrap">
+<button aria-label="Open Waffle Master brand visual fullscreen" class="media-card waffle-logo lightbox-trigger" data-src="assets/waffle-logo.webp">
+<img alt="Waffle Master brand identity visual" loading="lazy" src="assets/waffle-logo.webp"/>
+<span>BRAND VISUAL</span>
+</button>
+</div>
+</section>
+</main>
+<footer class="gallery-nav wrap"><a href="index.html#work">All projects</a></footer>
+<div aria-hidden="true" aria-modal="true" role="dialog" aria-label="Artwork preview" class="lightbox collection-lightbox" id="lightbox">
+<div class="lightbox-topbar">
+<button aria-label="Close artwork preview" class="lightbox-back" type="button">← BACK</button>
+<div class="lightbox-hint">ESC OR BROWSER BACK TO CLOSE</div>
+<button aria-label="Close preview" class="lightbox-close" type="button">×</button>
+</div>
+<div class="lightbox-stage">
+<img alt="" id="lightbox-image"/>
+</div>
+<div class="collection-viewer-controls">
+<button type="button" data-lightbox-step="-1">Previous</button>
+<span class="collection-viewer-position" aria-live="polite"></span>
+<button type="button" data-lightbox-step="1">Next</button>
+</div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

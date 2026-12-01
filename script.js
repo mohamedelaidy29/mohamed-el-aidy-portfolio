@@ -16,18 +16,39 @@ const lightbox = document.getElementById('lightbox');
 const lightboxImage = document.getElementById('lightbox-image');
 const backButton = document.querySelector('.lightbox-back');
 const closeButton = document.querySelector('.lightbox-close');
+const cards = Array.from(document.querySelectorAll('.lightbox-trigger'));
+const galleryPosition = document.querySelector('.collection-viewer-position');
+const galleryButtons = Array.from(document.querySelectorAll('[data-lightbox-step]'));
 let lightboxOpen = false;
+let activeCard = 0;
+let returnFocus;
 
-function openLightbox(src, alt='Portfolio artwork'){
-  lightboxImage.src = src;
-  lightboxImage.alt = alt;
+function displayArtwork(index){
+  activeCard = index;
+  const card = cards[index];
+  const artwork = card.querySelector('img');
+  lightboxImage.src = card.dataset.src || artwork.src;
+  lightboxImage.alt = artwork?.alt || 'Portfolio artwork';
+  if(galleryPosition) galleryPosition.textContent = `${index + 1} / ${cards.length}`;
+}
+
+function moveArtwork(step){
+  const index = (activeCard + step + cards.length) % cards.length;
+  displayArtwork(index);
+  history.replaceState({portfolioLightbox:true, artwork:index}, '', window.location.href);
+}
+
+function openLightbox(index, pushHistory = true){
+  returnFocus = cards[index];
+  displayArtwork(index);
   lightbox.classList.add('is-open');
   lightbox.setAttribute('aria-hidden','false');
   document.body.classList.add('lightbox-open');
   lightboxOpen = true;
 
   // same URL = Back closes the preview without navigating away or changing scroll position
-  history.pushState({portfolioLightbox:true}, '', window.location.href);
+  if(pushHistory) history.pushState({portfolioLightbox:true, artwork:index}, '', window.location.href);
+  closeButton.focus({preventScroll:true});
 }
 
 function closeLightboxDirect(){
@@ -37,13 +58,15 @@ function closeLightboxDirect(){
   document.body.classList.remove('lightbox-open');
   lightboxImage.removeAttribute('src');
   lightboxOpen = false;
+  returnFocus?.focus({preventScroll:true});
 }
 
-document.querySelectorAll('.lightbox-trigger').forEach(card=>{
-  card.addEventListener('click',()=>{
-    const img = card.querySelector('img');
-    openLightbox(card.dataset.src || img.src, img?.alt || 'Portfolio artwork');
-  });
+cards.forEach((card, index)=>{
+  card.addEventListener('click',()=>openLightbox(index));
+});
+
+galleryButtons.forEach(button=>{
+  button.addEventListener('click',()=>moveArtwork(Number(button.dataset.lightboxStep)));
 });
 
 function requestClose(){
@@ -65,9 +88,35 @@ lightbox.addEventListener('click', e=>{
 });
 
 document.addEventListener('keydown', e=>{
-  if(e.key === 'Escape' && lightboxOpen) requestClose();
+  if(!lightboxOpen) return;
+  if(e.key === 'Escape') requestClose();
+  if(!galleryPosition) return;
+
+  if(e.key === 'ArrowLeft' || e.key === 'ArrowRight'){
+    e.preventDefault();
+    moveArtwork(e.key === 'ArrowRight' ? 1 : -1);
+  }
+  if(e.key === 'Tab'){
+    const first = backButton;
+    const last = galleryButtons.at(-1);
+    if(e.shiftKey && document.activeElement === first){
+      e.preventDefault();
+      last.focus();
+    }else if(!e.shiftKey && document.activeElement === last){
+      e.preventDefault();
+      first.focus();
+    }
+  }
 });
 
-window.addEventListener('popstate', ()=>{
-  if(lightboxOpen) closeLightboxDirect();
+window.addEventListener('popstate', e=>{
+  if(e.state?.portfolioLightbox && cards[e.state.artwork]){
+    openLightbox(e.state.artwork, false);
+  }else{
+    closeLightboxDirect();
+  }
 });
+
+if(history.state?.portfolioLightbox && cards[history.state.artwork]){
+  openLightbox(history.state.artwork, false);
+}

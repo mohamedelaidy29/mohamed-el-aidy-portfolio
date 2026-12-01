@@ -1,50 +1,465 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width,initial-scale=1" name="viewport"/>
-<meta content="Mohamed Hisham El-Aidy — Graphic Designer, Illustrator, Videographer &amp; Video Editor" name="description"/>
-<title>Mohamed El-Aidy — Portfolio</title>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="style.css" rel="stylesheet"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohamed El-Aidy · Creative Portfolio</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --ink: #f5f2f0;
+    --muted: #b7b0bf;
+    --accent: #c2afff;
+    --background: #0c0a10;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--background); color: var(--ink); }
+  a { color: inherit; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+  .opening { height: 205svh; position: relative; }
+  #reveal { position: absolute; top: 54svh; }
+  html { scroll-behavior: smooth; }
+  .stage {
+    --reveal: 1;
+    --exit: 0;
+    --departure: 0px;
+    --glow-shift: 0px;
+    --slide: 0px;
+    --drop: 0px;
+    --lift: 0px;
+    --scale: 1;
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    min-height: 440px;
+    overflow: clip;
+    isolation: isolate;
+    background: radial-gradient(ellipse at 50% calc(74% + var(--glow-shift)), #3e2b5d 0%, #20162e 35%, #100d17 64%, #0b0a0e 91%);
+  }
+  .stage::before {
+    content: '';
+    position: absolute;
+    inset: 14% clamp(12px, 4vw, 64px) 9%;
+    z-index: -1;
+    opacity: .47;
+    background:
+      linear-gradient(90deg, transparent calc(50% - .5px), #b69cf542 50%, transparent calc(50% + .5px)),
+      radial-gradient(ellipse at center, transparent 44%, #0c0a10 86%),
+      repeating-linear-gradient(90deg, #b8a6e218 0 1px, transparent 1px 68px),
+      repeating-linear-gradient(0deg, #b8a6e218 0 1px, transparent 1px 68px);
+    mask-image: radial-gradient(ellipse, black 15%, transparent 76%);
+  }
+  .stage-bar {
+    position: absolute;
+    z-index: 5;
+    inset: 0 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px clamp(20px, 5.3vw, 88px);
+  }
+  .monogram { font-size: 22px; font-weight: 900; letter-spacing: -.1em; text-decoration: none; }
+  .stage-bar nav { display: flex; gap: clamp(16px, 3vw, 36px); }
+  .stage-bar nav a { color: var(--muted); font-size: 14px; text-decoration: none; }
+  .stage-bar nav a:hover { color: white; }
+  .canvas { position: absolute; inset: 0; transform: translateY(var(--lift)); opacity: calc(1 - var(--exit)); }
+  .halo {
+    position: absolute;
+    inset: auto 50% 15% auto;
+    width: min(83vw, 670px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    translate: 50% 0;
+    background: radial-gradient(circle, #b18dcb2e 0%, #895baf22 49%, transparent 70%);
+  }
+  .portrait {
+    position: absolute;
+    z-index: 2;
+    bottom: -6%;
+    left: 50%;
+    width: auto;
+    height: 86%;
+    max-width: 72%;
+    object-fit: contain;
+    object-position: bottom;
+    transform: translate(-50%, var(--drop)) scale(var(--scale));
+    transform-origin: center bottom;
+    filter: drop-shadow(0 14px 54px #0b061c85);
+    pointer-events: none;
+  }
+  .name {
+    position: absolute;
+    z-index: 1;
+    inset: 34% 4.8% auto;
+    display: grid;
+    grid-template-columns: 42% 16% 42%;
+    align-items: center;
+    margin: 0;
+    font-size: clamp(35px, 6.95vw, 142px);
+    line-height: .9;
+    font-weight: 900;
+    letter-spacing: -.065em;
+    text-align: center;
+    white-space: nowrap;
+    opacity: var(--reveal);
+  }
+  .name span:first-child { grid-column: 1; transform: translateX(var(--slide)); }
+  .name span:last-child {
+    grid-column: 3;
+    color: var(--accent);
+    transform: translateX(calc(0px - var(--slide)));
+  }
+  .position {
+    position: absolute;
+    z-index: 3;
+    top: calc(34% + clamp(35px, 6.95vw, 142px) + 9px);
+    left: 4.8%;
+    width: 38%;
+    margin: 0;
+    color: #e1d9e9;
+    text-align: center;
+    font-size: clamp(13px, 1.55vw, 24px);
+    font-weight: 600;
+    line-height: 1.2;
+    opacity: var(--reveal);
+  }
+  .icon-symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
+  .tools {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    perspective: 850px;
+    perspective-origin: 50% 54%;
+    pointer-events: none;
+  }
+  .tool {
+    --x: var(--desktop-x);
+    --y: var(--desktop-y);
+    --spread: 1;
+    --visibility: 1;
+    --size: clamp(34px, var(--icon-size), 124px);
+    position: absolute;
+    left: calc(50% + (var(--x) - 50%) * var(--spread) + var(--side) * var(--departure));
+    top: calc(54% + (var(--y) - 54%) * var(--spread));
+    translate: -50% -50%;
+    width: var(--size);
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    opacity: var(--visibility);
+    transform: translateZ(calc(-600px * (1 - var(--spread)))) scale(calc(.35 + .65 * var(--spread)));
+  }
+  .tool-mark {
+    display: block;
+    width: var(--size);
+    height: var(--size);
+    overflow: visible;
+    color: var(--front);
+    transform: rotate(calc(var(--tilt) + (1 - var(--spread)) * 46deg))
+      skewY(var(--skew)) scaleX(.93);
+    filter: drop-shadow(0 11px 12px var(--glow));
+  }
+  .tool-mark .edge { color: var(--edge-tone); }
+  .tool-label {
+    color: #e6dfef;
+    font-size: clamp(10px, 1vw, 14px);
+    font-weight: 600;
+    white-space: nowrap;
+    text-shadow: 0 2px 7px #000;
+  }
+  .caption {
+    position: absolute;
+    z-index: 4;
+    bottom: max(18px, env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    padding: 10px 13px;
+    border-radius: 20px;
+    border: 1px solid #ffffff27;
+    background: #100d17dd;
+    font-size: 12px;
+    white-space: nowrap;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .experience {
+    position: relative;
+    padding: clamp(52px, 9vw, 118px) clamp(18px, 6vw, 90px);
+    margin-top: -8svh;
+    background:
+      radial-gradient(ellipse 62% 270px at 50% 0, #3e2b5d80, transparent),
+      radial-gradient(ellipse at 90% 12%, #251735, transparent 64%),
+      linear-gradient(180deg, #100d17, #0f0c15 36%);
+  }
+  .experience-inner { max-width: 1180px; margin-inline: auto; }
+  .experience-intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .experience-intro h2 {
+    margin: 0;
+    font-size: clamp(45px, 8vw, 110px);
+    letter-spacing: -.075em;
+    line-height: .92;
+  }
+  .cv-link {
+    padding: 13px 20px;
+    border-radius: 7px;
+    background: #c2afff;
+    color: #171022;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .cv-link:hover { background: #e0d3ff; }
+  .experience-summary {
+    max-width: 76ch;
+    margin: 22px 0 27px;
+    color: #c3bacc;
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  .experience-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .experience .card {
+    min-width: 0;
+    padding: clamp(17px, 2.4vw, 29px);
+    background: #16101f;
+    border: 1px solid #2d2339;
+    border-radius: 10px;
+  }
+  .experience .card small {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .09em;
+  }
+  .experience .card h3 { margin: 10px 0 9px; font-size: clamp(18px, 2vw, 25px); }
+  .experience .card p, .exp-points span {
+    margin: 0;
+    color: #c3bacc;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .experience .card em { color: var(--accent); font-style: normal; }
+  .exp-stat { grid-column: span 2; }
+  .exp-stat strong { display: block; margin-top: 7px; font-size: clamp(38px, 6vw, 68px); }
+  .exp-stat span { color: var(--muted); }
+  .ischool-experience { grid-column: span 7; }
+  .exp-award { grid-column: span 3; }
+  .experience .exp-award { background: #281d39; }
+  .resala-experience { grid-column: span 7; }
+  .education-card { grid-column: span 5; display: flex; flex-direction: column; justify-content: center; }
+  .capabilities-card { grid-column: 1 / -1; }
+  .company-head, .award-line { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .company-head-logo { display: block; height: 29px; width: auto; max-width: 100%; object-fit: contain; }
+  .award-logo { height: 20px; width: auto; }
+  .exp-points {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 16px;
+    margin-top: 15px;
+  }
+  .exp-points span { padding-left: 12px; position: relative; }
+  .exp-points span::before {
+    content: '';
+    position: absolute;
+    top: .64em;
+    left: 0;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .exp-subrole { margin-top: 17px; padding-top: 15px; border-top: 1px solid #352942; }
+  .experience .exp-subrole p { margin-top: 6px; }
+  .experience .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+  .experience .tags span {
+    padding: 5px 8px;
+    border: 1px solid #3a2e47;
+    border-radius: 5px;
+    color: #d7cce1;
+    font-size: 13px;
+  }
+  @media (max-width: 920px) {
+    .experience-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .experience-grid .card { grid-column: auto; }
+    .experience-grid :is(.ischool-experience, .resala-experience, .education-card, .capabilities-card) {
+      grid-column: 1 / -1;
+    }
+    .ischool-experience { grid-row: 2; }
+  }
+  @media (max-width: 560px) {
+    .experience-intro h2 { font-size: clamp(40px, 12vw, 65px); }
+    .exp-points { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 680px) {
+    .stage { min-height: 0; }
+    .stage-bar { padding: 16px 19px; }
+    .name {
+      inset: 14% 4% auto;
+      display: flex;
+      justify-content: center;
+      gap: .22em;
+      font-size: clamp(20px, 8.25vw, 56px);
+    }
+    .name span:first-child, .name span:last-child { transform: translateY(calc(var(--slide) * -.18)); }
+    .position { inset: calc(14% + clamp(20px, 8.25vw, 56px) + 8px) 8px auto; width: auto; }
+    .portrait { height: 67%; bottom: 0; max-width: 80%; }
+    .halo { width: 110vw; }
+    .tool {
+      --x: var(--phone-x);
+      --y: var(--phone-y);
+      --size: clamp(25px, 8.4vw, 42px);
+      gap: 4px;
+    }
+    .tool-label { font-size: clamp(8px, 2.25vw, 12px); }
+  }
+  @media (max-height: 560px) and (min-width: 681px) {
+    .position { font-size: 13px; top: calc(34% + clamp(35px, 6.95vw, 142px)); }
+    .tool { --size: clamp(27px, var(--icon-size), 58px); gap: 4px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .opening { height: auto; }
+    .stage { position: relative; }
+    .caption { display: none; }
+  }
+  .experience.motion-enabled .experience-rise {
+    opacity: 0;
+    translate: 0 var(--experience-rise, 22px);
+    transition:
+      opacity .52s ease-out var(--experience-delay, 0ms),
+      translate .68s cubic-bezier(.19, .7, .29, 1) var(--experience-delay, 0ms);
+  }
+  .experience.motion-enabled .experience-rise.is-revealed,
+  .experience.motion-enabled .experience-rise:focus-within {
+    opacity: 1;
+    translate: 0 0;
+  }
+  .experience-intro { --experience-rise: 30px; }
+  .experience-summary { --experience-delay: 90ms; }
+  .exp-stat { --experience-delay: 120ms; }
+  .exp-award { --experience-delay: 200ms; }
+  .education-card { --experience-delay: 110ms; }
+  .capabilities-card { --experience-delay: 70ms; }
+  @media (max-width: 680px) {
+    .experience.motion-enabled .experience-rise {
+      --experience-rise: 14px;
+      --experience-delay: 0ms;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .experience { margin-top: 0; }
+    .experience.motion-enabled .experience-rise {
+      opacity: 1;
+      translate: none;
+      transition: none;
+    }
+  }
+</style>
+<link rel="stylesheet" href="portfolio.css">
 </head>
 <body>
-<header class="nav">
-<div class="wrap navin">
-<a class="brand" href="#top"><img alt="Mohamed El-Aidy logo" src="assets/personal-logo.png"/></a>
-<nav>
-<a href="#work">Work</a>
-<a href="#experience">Experience</a>
-<a href="#contact">Contact</a>
-<a class="btn sm" href="assets/cv.pdf" rel="noopener" target="_blank">Download CV ↓</a>
-</nav>
-</div>
-</header>
-<main id="top">
-<section class="hero wrap">
-<div class="copy">
-<div class="eyebrow">CAIRO, EGYPT — GRAPHIC DESIGNER &amp; VIDEO EDITOR</div>
-<h1>MOHAMED<br/>EL-AIDY</h1>
-<h2>Graphic Designer &amp; Illustrator <span>Videographer &amp; Video Editor</span></h2>
-<p>Graphic Designer and Illustrator with 3+ years of experience creating social media visuals, marketing campaigns, brand assets and print materials in EdTech. I translate marketing objectives into consistent digital and event visuals, while also handling photography, videography and editing marketing videos, promotional content and video ads. Skilled in Photoshop, Illustrator, InDesign and CapCut, with a focus on visual storytelling, detail and reliable delivery.</p>
-<div class="actions">
-<a class="btn ghost" href="#work">View Selected Work ↓</a>
-<a class="btn" href="assets/cv.pdf" rel="noopener" target="_blank">Download CV ↗</a>
-</div>
-</div>
-<div class="portrait">
-<div class="grid"></div>
-<img alt="Mohamed El-Aidy portrait" src="assets/profile-v2.png"/>
-<b>ME</b>
-</div>
-<div class="experience-grid" id="experience">
-<article class="card stat exp-stat">
+<svg class="icon-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+  <symbol id="mark-photoshop" viewBox="0 0 100 100" fill="currentColor"><text x="50" text-anchor="middle" y="75" font-family="Arial, sans-serif" font-weight="900" font-size="78" letter-spacing="-6">Ps</text></symbol>
+  <symbol id="mark-illustrator" viewBox="0 0 100 100" fill="currentColor"><text x="50" text-anchor="middle" y="75" font-family="Arial, sans-serif" font-weight="900" font-size="78" letter-spacing="-6">Ai</text></symbol>
+  <symbol id="mark-indesign" viewBox="0 0 100 100" fill="currentColor"><text x="50" text-anchor="middle" y="75" font-family="Arial, sans-serif" font-weight="900" font-size="78" letter-spacing="-6">Id</text></symbol>
+  <symbol id="mark-gemini" viewBox="0 0 100 100" fill="currentColor"><path d="M50 4c4 29 15 41 46 46-31 4-42 16-46 46C46 66 34 54 4 50 34 45 46 33 50 4Z"/></symbol>
+  <symbol id="mark-elevenlabs" viewBox="0 0 100 100" fill="currentColor"><path d="M30 18h14v64H30zm26 0h14v64H56z"/></symbol>
+  <symbol id="mark-capcut" viewBox="0 0 100 100" fill="currentColor"><path d="M18 14v15l64 37v20M82 14v15L18 66v20m0-66h64M18 80h64" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="mark-photography" viewBox="0 0 100 100" fill="currentColor"><path fill-rule="evenodd" d="M14 27h19l8-10h22l8 10h15a8 8 0 0 1 8 8v39a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8V35a8 8 0 0 1 8-8Zm39 9a20 20 0 1 0 0 40 20 20 0 0 0 0-40Zm0 8a12 12 0 1 1 0 24 12 12 0 0 1 0-24Z"/></symbol>
+  <symbol id="mark-videography" viewBox="0 0 100 100" fill="currentColor"><path fill-rule="evenodd" d="M16 26h44a10 10 0 0 1 10 10v4l18-13a4 4 0 0 1 6 3v40a4 4 0 0 1-6 3L70 60v4a10 10 0 0 1-10 10H16A10 10 0 0 1 6 64V36a10 10 0 0 1 10-10Zm12 11a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z"/></symbol>
+  <symbol id="mark-higgsfield" viewBox="0 0 24 24" fill="currentColor"><path transform="translate(2 2)" d="M18.3498 9.83713L18.3339 9.65759C18.1831 7.93447 17.0963 4.69261 14.0816 4.69261C11.8445 4.69261 10.1545 6.97097 8.66311 8.97967C7.47302 10.5883 6.4419 11.9683 5.3073 11.9683C5.00574 11.9357 4.61708 11.7805 4.3792 11.4294C4.16497 11.1108 4.10948 10.7026 4.22046 10.2126C4.39489 9.43684 5.39463 8.7182 6.44963 7.95063C7.02864 7.54238 7.6238 7.10955 8.03634 6.69311C9.22643 5.5091 9.82932 4.65164 9.82932 3.2717C9.82932 1.89176 9.09157 1.20565 8.47276 0.911636C7.23514 0.323844 5.41851 0.666781 4.26026 1.69583C4.08583 1.85922 3.91117 2.01418 3.75243 2.16119C2.58622 3.23097 1.80094 3.95781 0 3.40232V5.63972C2.38791 6.72588 4.39512 4.65164 5.15675 3.69633C5.74372 3.06758 6.36253 2.70006 6.82283 2.70006H6.84671C7.05298 2.70825 7.22741 2.78995 7.35454 2.93696C7.56081 3.18204 7.64018 3.46786 7.60038 3.78622C7.51305 4.45594 6.83875 5.23967 5.60113 6.09713C4.14928 7.10159 1.7218 8.78374 1.53122 10.8987C1.3884 12.4177 2.15003 13.9365 3.34012 14.5243C6.11669 15.8798 7.80665 13.5444 9.5994 11.0783C10.9719 9.1756 12.273 7.37103 14.0818 7.37103C15.7081 7.37103 16.311 8.75916 16.311 9.63301V9.80459L16.1523 9.83713C12.2095 10.5558 10.0595 14.3611 10.0595 16.1167C10.0595 17.8724 11.5034 19.375 13.2804 19.375C15.359 19.375 17.9293 17.5458 18.3419 12.4013L18.3578 12.2136H20V9.83737H18.3498V9.83713ZM16.1998 12.4746C15.8826 15.5531 14.3513 16.9904 13.4232 16.9904C13.0027 16.9904 12.4158 16.631 12.4158 15.9615C12.4158 15.2104 13.5026 12.932 15.946 12.2543L16.2316 12.1808L16.1998 12.4748V12.4746Z"/></symbol>
+  <symbol id="mark-chatgpt" viewBox="0 0 100 100" fill="currentColor"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"><path d="M50 15c11-8 28 0 29 15 1 6-2 11-6 15L50 60l-12-7V35l13-8" transform="rotate(0 50 50)"/><path d="M50 15c11-8 28 0 29 15 1 6-2 11-6 15L50 60l-12-7V35l13-8" transform="rotate(60 50 50)"/><path d="M50 15c11-8 28 0 29 15 1 6-2 11-6 15L50 60l-12-7V35l13-8" transform="rotate(120 50 50)"/><path d="M50 15c11-8 28 0 29 15 1 6-2 11-6 15L50 60l-12-7V35l13-8" transform="rotate(180 50 50)"/><path d="M50 15c11-8 28 0 29 15 1 6-2 11-6 15L50 60l-12-7V35l13-8" transform="rotate(240 50 50)"/><path d="M50 15c11-8 28 0 29 15 1 6-2 11-6 15L50 60l-12-7V35l13-8" transform="rotate(300 50 50)"/></g></symbol>
+</defs></svg>
+<main>
+  <section class="opening" id="top" aria-labelledby="hero-name">
+    <span id="reveal" aria-hidden="true"></span>
+    <div class="stage" id="hero-stage">
+      <header class="stage-bar">
+        <a href="#top" class="monogram" aria-label="Mohamed El-Aidy home">ME</a>
+        <nav aria-label="Portfolio">
+          <a href="#experience">CV</a>
+          <a href="#work">Work</a>
+          <a href="https://linkedin.com/in/mohamed-hisham-elaidy-b188532a1">LinkedIn</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
+      <div class="canvas">
+        <div class="halo" aria-hidden="true"></div>
+        <h1 class="name" id="hero-name"><span>MOHAMED</span> <span>EL-AIDY</span></h1>
+        <img class="portrait" width="1010" height="1823" src="assets/hero-portrait.webp" alt="Mohamed El-Aidy in a black shirt with his arms crossed">
+        <p class="position">Graphic Designer &amp; Video Editor</p>
+        <ul class="tools" aria-label="Creative tools and production">
+            <li class="tool" data-delay="0" style="--desktop-x:22%;--desktop-y:18%;--phone-x:14%;--phone-y:36%;--icon-size:7vw;--tilt:-15deg;--skew:8deg;--front:#75d0ff;--edge-tone:#14689c;--glow:#1d8ecc45">
+              <svg class="tool-mark" viewBox="0 0 100 100" aria-hidden="true"><use class="edge" href="#mark-photoshop" transform="translate(4.0 8)"/><use class="edge" href="#mark-photoshop" transform="translate(3.5 7)"/><use class="edge" href="#mark-photoshop" transform="translate(3.0 6)"/><use class="edge" href="#mark-photoshop" transform="translate(2.5 5)"/><use class="edge" href="#mark-photoshop" transform="translate(2.0 4)"/><use class="edge" href="#mark-photoshop" transform="translate(1.5 3)"/><use class="edge" href="#mark-photoshop" transform="translate(1.0 2)"/><use class="edge" href="#mark-photoshop" transform="translate(0.5 1)"/><use href="#mark-photoshop"/></svg>
+              <span class="tool-label">Photoshop</span>
+            </li>
+            <li class="tool" data-delay="0.09" style="--desktop-x:12%;--desktop-y:54%;--phone-x:13%;--phone-y:48%;--icon-size:8.5vw;--tilt:-12deg;--skew:-6deg;--front:#ffb05d;--edge-tone:#9b4719;--glow:#f3984f3e">
+              <svg class="tool-mark" viewBox="0 0 100 100" aria-hidden="true"><use class="edge" href="#mark-illustrator" transform="translate(4.0 8)"/><use class="edge" href="#mark-illustrator" transform="translate(3.5 7)"/><use class="edge" href="#mark-illustrator" transform="translate(3.0 6)"/><use class="edge" href="#mark-illustrator" transform="translate(2.5 5)"/><use class="edge" href="#mark-illustrator" transform="translate(2.0 4)"/><use class="edge" href="#mark-illustrator" transform="translate(1.5 3)"/><use class="edge" href="#mark-illustrator" transform="translate(1.0 2)"/><use class="edge" href="#mark-illustrator" transform="translate(0.5 1)"/><use href="#mark-illustrator"/></svg>
+              <span class="tool-label">Illustrator</span>
+            </li>
+            <li class="tool" data-delay="0.14" style="--desktop-x:31%;--desktop-y:55%;--phone-x:14%;--phone-y:61%;--icon-size:6.8vw;--tilt:12deg;--skew:6deg;--front:#ff9fc5;--edge-tone:#9b355c;--glow:#e36e9a44">
+              <svg class="tool-mark" viewBox="0 0 100 100" aria-hidden="true"><use class="edge" href="#mark-indesign" transform="translate(4.0 8)"/><use class="edge" href="#mark-indesign" transform="translate(3.5 7)"/><use class="edge" href="#mark-indesign" transform="translate(3.0 6)"/><use class="edge" href="#mark-indesign" transform="translate(2.5 5)"/><use class="edge" href="#mark-indesign" transform="translate(2.0 4)"/><use class="edge" href="#mark-indesign" transform="translate(1.5 3)"/><use class="edge" href="#mark-indesign" transform="translate(1.0 2)"/><use class="edge" href="#mark-indesign" transform="translate(0.5 1)"/><use href="#mark-indesign"/></svg>
+              <span class="tool-label">InDesign</span>
+            </li>
+            <li class="tool" data-delay="0.19" style="--desktop-x:19%;--desktop-y:73%;--phone-x:14%;--phone-y:73%;--icon-size:5.5vw;--tilt:-19deg;--skew:-5deg;--front:#e6e6fb;--edge-tone:#636885;--glow:#a8a6df42">
+              <svg class="tool-mark" viewBox="0 0 100 100" aria-hidden="true"><use class="edge" href="#mark-capcut" transform="translate(4.0 8)"/><use class="edge" href="#mark-capcut" transform="translate(3.5 7)"/><use class="edge" href="#mark-capcut" transform="translate(3.0 6)"/><use class="edge" href="#mark-capcut" transform="translate(2.5 5)"/><use class="edge" href="#mark-capcut" transform="translate(2.0 4)"/><use class="edge" href="#mark-capcut" transform="translate(1.5 3)"/><use class="edge" href="#mark-capcut" transform="translate(1.0 2)"/><use class="edge" href="#mark-capcut" transform="translate(0.5 1)"/><use href="#mark-capcut"/></svg>
+              <span class="tool-label">CapCut</span>
+            </li>
+            <li class="tool" data-delay="0.24" style="--desktop-x:36%;--desktop-y:23%;--phone-x:15%;--phone-y:86%;--icon-size:4.8vw;--tilt:13deg;--skew:-7deg;--front:#baadf7;--edge-tone:#5b497e;--glow:#8067b94b">
+              <svg class="tool-mark" viewBox="0 0 100 100" aria-hidden="true"><use class="edge" href="#mark-photography" transform="translate(4.0 8)"/><use class="edge" href="#mark-photography" transform="translate(3.5 7)"/><use class="edge" href="#mark-photography" transform="translate(3.0 6)"/><use class="edge" href="#mark-photography" transform="translate(2.5 5)"/><use class="edge" href="#mark-photography" transform="translate(2.0 4)"/><use class="edge" href="#mark-photography" transform="translate(1.5 3)"/><use class="edge" href="#mark-photography" transform="translate(1.0 2)"/><use class="edge" href="#mark-photography" transform="translate(0.5 1)"/><use href="#mark-photography"/></svg>
+              <span class="tool-label">Photo</span>
+            </li>
+            <li class="tool" data-delay="0.04" style="--desktop-x:77%;--desktop-y:18%;--phone-x:86%;--phone-y:36%;--icon-size:6.4vw;--tilt:14deg;--skew:-7deg;--front:#bbffe1;--edge-tone:#388c76;--glow:#4bb29246">
+              <svg class="tool-mark" viewBox="0 0 100 100" aria-hidden="true"><use class="edge" href="#mark-chatgpt" transform="translate(4.0 8)"/><use class="edge" href="#mark-chatgpt" transform="translate(3.5 7)"/><use class="edge" href="#mark-chatgpt" transform="translate(3.0 6)"/><use class="edge" href="#mark-chatgpt" transform="translate(2.5 5)"/><use class="edge" href="#mark-chatgpt" transform="translate(2.0 4)"/><use class="edge" href="#mark-chatgpt" transform="translate(1.5 3)"/><use class="edge" href="#mark-chatgpt" transform="translate(1.0 2)"/><use class="edge" href="#mark-chatgpt" transform="translate(0.5 1)"/><use href="#mark-chatgpt"/></svg>
+              <span class="tool-label">ChatGPT</span>
+            </li>
+            <li class="tool" data-delay="0.11" style="--desktop-x:71%;--desktop-y:56%;--phone-x:86%;--phone-y:49%;--icon-size:6vw;--tilt:-12deg;--skew:8deg;--front:#ceff00;--edge-tone:#577813;--glow:#a4cf3650">
+              <svg class="tool-mark" viewBox="0 0 100 100" aria-hidden="true"><use class="edge" href="#mark-higgsfield" transform="translate(4.0 8)"/><use class="edge" href="#mark-higgsfield" transform="translate(3.5 7)"/><use class="edge" href="#mark-higgsfield" transform="translate(3.0 6)"/><use class="edge" href="#mark-higgsfield" transform="translate(2.5 5)"/><use class="edge" href="#mark-higgsfield" transform="translate(2.0 4)"/><use class="edge" href="#mark-higgsfield" transform="translate(1.5 3)"/><use class="edge" href="#mark-higgsfield" transform="translate(1.0 2)"/><use class="edge" href="#mark-higgsfield" transform="translate(0.5 1)"/><use href="#mark-higgsfield"/></svg>
+              <span class="tool-label">Higgsfield</span>
+            </li>
+            <li class="tool" data-delay="0.16" style="--desktop-x:88%;--desktop-y:51%;--phone-x:86%;--phone-y:61%;--icon-size:7.7vw;--tilt:16deg;--skew:-9deg;--front:#aabbff;--edge-tone:#455ec1;--glow:#667fe042">
+              <svg class="tool-mark" viewBox="0 0 100 100" aria-hidden="true"><use class="edge" href="#mark-gemini" transform="translate(4.0 8)"/><use class="edge" href="#mark-gemini" transform="translate(3.5 7)"/><use class="edge" href="#mark-gemini" transform="translate(3.0 6)"/><use class="edge" href="#mark-gemini" transform="translate(2.5 5)"/><use class="edge" href="#mark-gemini" transform="translate(2.0 4)"/><use class="edge" href="#mark-gemini" transform="translate(1.5 3)"/><use class="edge" href="#mark-gemini" transform="translate(1.0 2)"/><use class="edge" href="#mark-gemini" transform="translate(0.5 1)"/><use href="#mark-gemini"/></svg>
+              <span class="tool-label">Gemini</span>
+            </li>
+            <li class="tool" data-delay="0.21" style="--desktop-x:84%;--desktop-y:72%;--phone-x:86%;--phone-y:73%;--icon-size:5.7vw;--tilt:-12deg;--skew:9deg;--front:#f4e6ff;--edge-tone:#857497;--glow:#9f80c04b">
+              <svg class="tool-mark" viewBox="0 0 100 100" aria-hidden="true"><use class="edge" href="#mark-elevenlabs" transform="translate(4.0 8)"/><use class="edge" href="#mark-elevenlabs" transform="translate(3.5 7)"/><use class="edge" href="#mark-elevenlabs" transform="translate(3.0 6)"/><use class="edge" href="#mark-elevenlabs" transform="translate(2.5 5)"/><use class="edge" href="#mark-elevenlabs" transform="translate(2.0 4)"/><use class="edge" href="#mark-elevenlabs" transform="translate(1.5 3)"/><use class="edge" href="#mark-elevenlabs" transform="translate(1.0 2)"/><use class="edge" href="#mark-elevenlabs" transform="translate(0.5 1)"/><use href="#mark-elevenlabs"/></svg>
+              <span class="tool-label">ElevenLabs</span>
+            </li>
+            <li class="tool" data-delay="0.26" style="--desktop-x:64%;--desktop-y:22%;--phone-x:85%;--phone-y:86%;--icon-size:5.2vw;--tilt:-12deg;--skew:5deg;--front:#e29dff;--edge-tone:#8048a9;--glow:#a569c347">
+              <svg class="tool-mark" viewBox="0 0 100 100" aria-hidden="true"><use class="edge" href="#mark-videography" transform="translate(4.0 8)"/><use class="edge" href="#mark-videography" transform="translate(3.5 7)"/><use class="edge" href="#mark-videography" transform="translate(3.0 6)"/><use class="edge" href="#mark-videography" transform="translate(2.5 5)"/><use class="edge" href="#mark-videography" transform="translate(2.0 4)"/><use class="edge" href="#mark-videography" transform="translate(1.5 3)"/><use class="edge" href="#mark-videography" transform="translate(1.0 2)"/><use class="edge" href="#mark-videography" transform="translate(0.5 1)"/><use href="#mark-videography"/></svg>
+              <span class="tool-label">Video</span>
+            </li>
+        </ul>
+      </div>
+      <a class="caption" href="#reveal">Scroll to explore</a>
+    </div>
+  </section>
+  <section class="experience" id="experience" aria-labelledby="experience-title">
+    <div class="experience-inner">
+      <div class="experience-intro experience-rise">
+        <h2 id="experience-title">Experience</h2>
+        <a class="cv-link" href="assets/cv.pdf" download="Mohamed_El_Aidy_CV.pdf">Download CV</a>
+      </div>
+      <p class="experience-summary experience-rise">Graphic Designer and Illustrator with 3+ years of experience creating social media visuals, marketing campaigns, brand assets and print materials in EdTech. I translate marketing objectives into consistent digital and event visuals, while also handling photography, videography and editing marketing videos, promotional content and video ads. Skilled in Photoshop, Illustrator, InDesign and CapCut, with a focus on visual storytelling, detail and reliable delivery.</p>
+      <div class="experience-grid">
+<article class="card experience-rise stat exp-stat">
 <small>EXPERIENCE</small><strong>3+</strong><span>Years</span>
 </article>
-<article class="card experience-card ischool-experience">
+<article class="card experience-rise experience-card ischool-experience">
 <div class="exp-heading">
 <div class="company-head"><img alt="iSchool logo" class="company-head-logo company-head-logo-ischool" src="assets/ischool-logo.png"/><small>JAN 2023 — PRESENT</small></div>
 <h3>Graphic Designer, Videographer &amp; Video Editor</h3>
@@ -65,10 +480,10 @@
 <p>Managed and moderated community interactions, responded to user inquiries in the brand tone, monitored engagement and shared audience feedback to support content improvement.</p>
 </div>
 </article>
-<article class="card award exp-award">
+<article class="card experience-rise award exp-award">
 <small>AWARD</small><h3>Top Illustrator</h3><p><span class="award-line"><span>2025 · Awarded Mar 2026</span><img alt="iSchool logo" class="award-logo" src="assets/ischool-logo.png"/></span><br/>Creative excellence &amp; contribution to the media team.</p>
 </article>
-<article class="card experience-card resala-experience">
+<article class="card experience-rise experience-card resala-experience">
 <div class="exp-heading">
 <div class="company-head"><img alt="Resala logo" class="company-head-logo company-head-logo-resala" src="assets/resala-logo.png"/><small>APR 2020 — DEC 2024</small></div>
 <h3>Media &amp; Graphic Design Coordinator <em>— Volunteer</em></h3>
@@ -83,10 +498,10 @@
 <span>Support for charity events and internal activities</span>
 </div>
 </article>
-<article class="card education-card">
+<article class="card experience-rise education-card">
 <small>EDUCATION</small><h3>Ain Shams University</h3><p>Faculty of Law<br/><em>Graduation 2025</em></p>
 </article>
-<article class="card capabilities-card">
+<article class="card experience-rise capabilities-card">
 <small>CAPABILITIES</small>
 <div class="tags">
 <span>Graphic Design</span><span>Social Media Campaigns</span><span>Illustration</span>
@@ -97,385 +512,175 @@
 </div>
 </article>
 </div>
-</section>
-<section class="clients wrap" id="work">
-<div class="kicker">SELECTED CLIENTS</div>
-<a href="#ischool"><i>01</i><strong class="client-logo client-logo-ischool"><img alt="iSchool logo" src="assets/ischool-logo.png"/></strong><b>↗</b></a>
-<a href="#sarmd"><i>02</i><strong class="client-logo client-logo-sarmd"><img alt="SARMD logo" src="assets/sarmd-logo.png"/></strong><b>↗</b></a>
-<a href="#traco"><i>03</i><strong class="client-logo client-logo-traco"><img alt="TRACO logo" src="assets/traco-logo.png"/></strong><b>↗</b></a>
-<a href="#tjt"><i>04</i><strong class="client-logo client-logo-tjt"><img alt="TJT Online Magazine logo" src="assets/tjt-logo.png"/></strong><b>↗</b></a>
-<a href="#resala"><i>05</i><strong class="client-logo client-logo-resala"><img alt="Resala logo" src="assets/resala-logo.png"/></strong><b>↗</b></a>
-<a href="#waffle"><i>06</i><strong class="client-logo client-logo-waffle"><img alt="Waffle Master logo" src="assets/waffle-brand-chip.png"/></strong><b>↗</b></a>
-</section>
-<section class="project wrap" id="ischool">
-<div class="phead">
-<div><div class="eyebrow">01 / BRAND PROJECT</div><h2 class="project-logo"><img alt="iSchool logo" src="assets/ischool-logo.png"/></h2></div>
-<div class="meta">
-<small>PERIOD</small><p>2023 — Present</p>
-<small>ROLE</small><p>Graphic Designer · Videographer · Video Editor</p>
-</div>
-<div class="ghostnum">01</div>
-</div>
-<div class="sub">SOCIAL MEDIA POSTS</div>
-<div class="post-bento post-bento-a">
-<button aria-label="Open iSchool post 01 fullscreen" class="media-card hero-media lightbox-trigger" data-src="assets/ischool-post-october.png">
-<img alt="iSchool October social media post" loading="lazy" src="assets/ischool-post-october.png"/>
-<span>POST 01</span>
-</button>
-<div class="post-stack">
-<button aria-label="Open iSchool post 02 fullscreen" class="media-card lightbox-trigger" data-src="assets/post-01.webp">
-<img alt="iSchool social media post 02" loading="lazy" src="assets/post-01.webp"/><span>POST 02</span>
-</button>
-<button aria-label="Open iSchool post 03 fullscreen" class="media-card lightbox-trigger" data-src="assets/post-02.webp">
-<img alt="iSchool social media post 03" loading="lazy" src="assets/post-02.webp"/><span>POST 03</span>
-</button>
-</div>
-</div>
-<div class="post-trio">
-<button class="media-card lightbox-trigger" data-src="assets/post-03.webp"><img alt="iSchool social media post 04" loading="lazy" src="assets/post-03.webp"/><span>POST 04</span></button>
-<button class="media-card lightbox-trigger" data-src="assets/post-04.webp"><img alt="iSchool social media post 05" loading="lazy" src="assets/post-04.webp"/><span>POST 05</span></button>
-<button class="media-card lightbox-trigger" data-src="assets/post-05.webp"><img alt="iSchool social media post 06" loading="lazy" src="assets/post-05.webp"/><span>POST 06</span></button>
-</div>
-<div class="post-bento post-bento-b">
-<div class="post-stack">
-<button class="media-card lightbox-trigger" data-src="assets/post-06.webp"><img alt="iSchool social media post 07" loading="lazy" src="assets/post-06.webp"/><span>POST 07</span></button>
-<button class="media-card lightbox-trigger" data-src="assets/post-07.webp"><img alt="iSchool social media post 08" loading="lazy" src="assets/post-07.webp"/><span>POST 08</span></button>
-</div>
-<button class="media-card hero-media lightbox-trigger" data-src="assets/post-08.webp"><img alt="iSchool social media post 09" loading="lazy" src="assets/post-08.webp"/><span>POST 09</span></button>
-</div>
-<div class="post-trio">
-<button class="media-card lightbox-trigger" data-src="assets/post-09.webp"><img alt="iSchool social media post 10" loading="lazy" src="assets/post-09.webp"/><span>POST 10</span></button>
-<button class="media-card lightbox-trigger" data-src="assets/post-10.webp"><img alt="iSchool social media post 11" loading="lazy" src="assets/post-10.webp"/><span>POST 11</span></button>
-<button class="media-card lightbox-trigger" data-src="assets/post-11.webp"><img alt="iSchool social media post 12" loading="lazy" src="assets/post-11.webp"/><span>POST 12</span></button>
-</div>
-<div class="post-bento post-bento-a">
-<button class="media-card hero-media lightbox-trigger" data-src="assets/post-12.webp"><img alt="iSchool social media post 13" loading="lazy" src="assets/post-12.webp"/><span>POST 13</span></button>
-<div class="post-stack">
-<button class="media-card lightbox-trigger" data-src="assets/post-13.webp"><img alt="iSchool social media post 14" loading="lazy" src="assets/post-13.webp"/><span>POST 14</span></button>
-<button class="media-card lightbox-trigger" data-src="assets/post-14.webp"><img alt="iSchool social media post 15" loading="lazy" src="assets/post-14.webp"/><span>POST 15</span></button>
-</div>
-</div>
-<div class="gallery-divider"></div>
-<div class="sub">STORIES</div>
-<div class="stories">
-<button class="media-card lightbox-trigger" data-src="assets/ischool-story-09.png"><img alt="iSchool story 01" loading="lazy" src="assets/ischool-story-09.png"/><span>STORY 01</span></button>
-<button class="media-card lightbox-trigger" data-src="assets/ischool-story-10.png"><img alt="iSchool story 02" loading="lazy" src="assets/ischool-story-10.png"/><span>STORY 02</span></button>
-<button class="media-card lightbox-trigger" data-src="assets/ischool-story-11.png"><img alt="iSchool story 03" loading="lazy" src="assets/ischool-story-11.png"/><span>STORY 03</span></button>
-<button class="media-card lightbox-trigger" data-src="assets/story-01.webp"><img alt="iSchool story 04" loading="lazy" src="assets/story-01.webp"/><span>STORY 04</span></button>
-<button class="media-card lightbox-trigger" data-src="assets/story-02.webp"><img alt="iSchool story 05" loading="lazy" src="assets/story-02.webp"/><span>STORY 05</span></button>
-<button class="media-card lightbox-trigger" data-src="assets/story-03.webp"><img alt="iSchool story 06" loading="lazy" src="assets/story-03.webp"/><span>STORY 06</span></button>
-<button class="media-card lightbox-trigger" data-src="assets/story-04.webp"><img alt="iSchool story 07" loading="lazy" src="assets/story-04.webp"/><span>STORY 07</span></button>
-<button class="media-card lightbox-trigger" data-src="assets/story-05.webp"><img alt="iSchool story 08" loading="lazy" src="assets/story-05.webp"/><span>STORY 08</span></button>
-<button class="media-card lightbox-trigger" data-src="assets/story-06.webp"><img alt="iSchool story 09" loading="lazy" src="assets/story-06.webp"/><span>STORY 09</span></button>
-<button class="media-card lightbox-trigger" data-src="assets/story-07.webp"><img alt="iSchool story 10" loading="lazy" src="assets/story-07.webp"/><span>STORY 10</span></button>
-<button class="media-card lightbox-trigger" data-src="assets/story-08.webp"><img alt="iSchool story 11" loading="lazy" src="assets/story-08.webp"/><span>STORY 11</span></button>
-</div>
-<div class="gallery-divider"></div>
-<div class="sub">REELS THUMBNAILS</div>
-<div class="reels-gallery">
-<button class="media-card lightbox-trigger" data-src="assets/reel-01.webp">
-<img alt="iSchool reel thumbnail 01" loading="lazy" src="assets/reel-01.webp"/><span>REEL 01</span>
-</button>
-<button class="media-card lightbox-trigger" data-src="assets/reel-02.webp">
-<img alt="iSchool reel thumbnail 02" loading="lazy" src="assets/reel-02.webp"/><span>REEL 02</span>
-</button>
-<button class="media-card lightbox-trigger" data-src="assets/reel-03.webp">
-<img alt="iSchool reel thumbnail 03" loading="lazy" src="assets/reel-03.webp"/><span>REEL 03</span>
-</button>
-<button class="media-card lightbox-trigger" data-src="assets/reel-04.webp">
-<img alt="iSchool reel thumbnail 04" loading="lazy" src="assets/reel-04.webp"/><span>REEL 04</span>
-</button>
-<button class="media-card lightbox-trigger" data-src="assets/reel-05.webp">
-<img alt="iSchool reel thumbnail 05" loading="lazy" src="assets/reel-05.webp"/><span>REEL 05</span>
-</button>
-<button class="media-card lightbox-trigger" data-src="assets/reel-06.webp">
-<img alt="iSchool reel thumbnail 06" loading="lazy" src="assets/reel-06.webp"/><span>REEL 06</span>
-</button>
-</div>
-</section>
-<section class="project wrap" id="sarmd">
-<div class="phead">
-<div><div class="eyebrow">02 / FREELANCE PROJECT</div><h2 class="project-logo"><img alt="SARMD logo" src="assets/sarmd-logo.png"/></h2></div>
-<div class="meta">
-<small>LOCATION</small><p>Misrata, Libya</p>
-<small>CATEGORY</small><p>Wood &amp; Metal Finishing · Campaign Visuals</p>
-<small>ROLE</small><p>Freelance Visual Designer</p>
-</div>
-<div class="ghostnum">02</div>
-</div>
-<p class="sarmd-description">SARMD is a finishing solutions company based in Misrata, Libya, specializing in wood and metal coatings. My work focused on creating product-driven campaign visuals that communicate quality, craftsmanship, and a strong premium brand presence.</p>
-<div class="sub">SELECTED PROJECTS</div>
-<div class="sarmd-gallery">
-<button type="button" class="media-card lightbox-trigger" aria-label="Open SARMD countdown campaign fullscreen" data-src="assets/sarmd-01.webp"><img src="assets/sarmd-01.webp" loading="lazy" alt="SARMD opening countdown campaign design"/><span>CAMPAIGN 01</span></button>
-<button type="button" class="media-card lightbox-trigger" aria-label="Open SARMD finishing comparison fullscreen" data-src="assets/sarmd-02.webp"><img src="assets/sarmd-02.webp" loading="lazy" alt="SARMD wood finishing product comparison design"/><span>CAMPAIGN 02</span></button>
-<button type="button" class="media-card lightbox-trigger" aria-label="Open SARMD product campaign fullscreen" data-src="assets/sarmd-03.webp"><img src="assets/sarmd-03.webp" loading="lazy" alt="SARMD professional holding wood finishing product"/><span>CAMPAIGN 03</span></button>
-<button type="button" class="media-card lightbox-trigger" aria-label="Open SARMD wood coating visual fullscreen" data-src="assets/sarmd-04.webp"><img src="assets/sarmd-04.webp" loading="lazy" alt="SARMD coating product and wooden door campaign"/><span>CAMPAIGN 04</span></button>
-</div>
-</section>
-<section class="project wrap" id="traco">
-<div class="phead">
-<div><div class="eyebrow">03 / BRAND PROJECT</div><h2 class="project-logo"><img alt="TRACO logo" src="assets/traco-logo.png"/></h2></div>
-<div class="meta">
-<small>CATEGORY</small><p>B2B Advertising · Social Media / Visual Design</p>
-</div>
-<div class="ghostnum">03</div>
-</div>
-<div class="sub">SELECTED SOCIAL MEDIA VISUALS</div>
-<div class="post-bento">
-<button class="media-card hero-media lightbox-trigger" data-src="assets/traco-01.webp">
-<img alt="TRACO social media visual 01" loading="lazy" src="assets/traco-01.webp"/><span>VISUAL 01</span>
-</button>
-<div class="post-stack">
-<button class="media-card lightbox-trigger" data-src="assets/traco-02.webp">
-<img alt="TRACO social media visual 02" loading="lazy" src="assets/traco-02.webp"/><span>VISUAL 02</span>
-</button>
-<button class="media-card lightbox-trigger" data-src="assets/traco-03.webp">
-<img alt="TRACO social media visual 03" loading="lazy" src="assets/traco-03.webp"/><span>VISUAL 03</span>
-</button>
-</div>
-</div>
-<div class="post-trio">
-<button class="media-card lightbox-trigger" data-src="assets/traco-04.webp">
-<img alt="TRACO social media visual 04" loading="lazy" src="assets/traco-04.webp"/><span>VISUAL 04</span>
-</button>
-<button class="media-card lightbox-trigger" data-src="assets/traco-05.webp">
-<img alt="TRACO social media visual 05" loading="lazy" src="assets/traco-05.webp"/><span>VISUAL 05</span>
-</button>
-<button class="media-card lightbox-trigger" data-src="assets/traco-06.webp">
-<img alt="TRACO social media visual 06" loading="lazy" src="assets/traco-06.webp"/><span>VISUAL 06</span>
-</button>
-</div>
-<div class="post-bento post-bento-b">
-<div class="post-stack">
-<button class="media-card lightbox-trigger" data-src="assets/traco-07.webp">
-<img alt="TRACO social media visual 07" loading="lazy" src="assets/traco-07.webp"/><span>VISUAL 07</span>
-</button>
-<button class="media-card lightbox-trigger" data-src="assets/traco-08.webp">
-<img alt="TRACO social media visual 08" loading="lazy" src="assets/traco-08.webp"/><span>VISUAL 08</span>
-</button>
-</div>
-<button class="media-card hero-media lightbox-trigger" data-src="assets/traco-09.webp">
-<img alt="TRACO social media visual 09" loading="lazy" src="assets/traco-09.webp"/><span>VISUAL 09</span>
-</button>
-</div>
-<div class="post-duo">
-<button class="media-card lightbox-trigger" data-src="assets/traco-10.webp">
-<img alt="TRACO social media visual 10" loading="lazy" src="assets/traco-10.webp"/><span>VISUAL 10</span>
-</button>
-<button class="media-card lightbox-trigger" data-src="assets/traco-11.webp">
-<img alt="TRACO social media visual 11" loading="lazy" src="assets/traco-11.webp"/><span>VISUAL 11</span>
-</button>
-</div>
-</section>
-<section class="project wrap" id="tjt">
-<div class="phead">
-<div><div class="eyebrow">04 / EDITORIAL PROJECT</div><h2 class="project-logo"><img alt="TJT Online Magazine logo" src="assets/tjt-logo.png"/></h2></div>
-<div class="meta"><small>ROLE</small><p>Video Editor</p></div>
-<div class="ghostnum">04</div>
-</div>
-<div class="sub">SELECTED VIDEO EDITING</div>
-<div class="tjt-videos">
-<a aria-label="Watch TJT video 01 on Google Drive" class="video-card active" href="https://drive.google.com/file/d/1_FfiU-hiA70sQlYhpct3EGRhuF0AJel9/view?usp=sharing" rel="noopener" target="_blank">
-<video autoplay="" loop="" muted="" playsinline="" poster="assets/tjt-poster-01.jpg" preload="metadata">
-<source src="assets/tjt-preview-01.mp4" type="video/mp4"/>
-</video>
-<div class="video-overlay">
-<span class="video-index">VIDEO 01</span>
-<span class="video-watch">WATCH FULL VIDEO ↗</span>
-</div>
-<div class="video-play">▶</div>
-</a>
-<a aria-label="Watch TJT video 02 on Google Drive" class="video-card active" href="https://drive.google.com/file/d/1zkgHI91BkVqgjXvsNiMb28uQgsNl9Q_M/view?usp=sharing" rel="noopener" target="_blank">
-<video autoplay="" loop="" muted="" playsinline="" poster="assets/tjt-poster-02.jpg" preload="metadata">
-<source src="assets/tjt-preview-02.mp4" type="video/mp4"/>
-</video>
-<div class="video-overlay">
-<span class="video-index">VIDEO 02</span>
-<span class="video-watch">WATCH FULL VIDEO ↗</span>
-</div>
-<div class="video-play">▶</div>
-</a>
-<a aria-label="Watch TJT video 03 on Google Drive" class="video-card active" href="https://drive.google.com/file/d/1H5jnvM69s7_MKsGanSQJ_I87H8ci1-8v/view?usp=sharing" rel="noopener" target="_blank">
-<video autoplay="" loop="" muted="" playsinline="" poster="assets/tjt-poster-03.jpg" preload="metadata">
-<source src="assets/tjt-preview-03.mp4" type="video/mp4"/>
-</video>
-<div class="video-overlay">
-<span class="video-index">VIDEO 03</span>
-<span class="video-watch">WATCH FULL VIDEO ↗</span>
-</div>
-<div class="video-play">▶</div>
-</a>
-</div>
-</section>
-<section class="project wrap" id="resala">
-<div class="phead">
-<div>
-<div class="eyebrow">05 / VOLUNTEER PROJECT</div>
-<h2 class="project-logo"><img alt="Resala logo" src="assets/resala-logo.png"/></h2>
-</div>
-<div class="meta">
-<small>ROLE</small>
-<p>Media &amp; Graphic Design Coordinator · Volunteer</p>
-<small>PERIOD</small>
-<p>2020 — 2024</p>
-</div>
-<div class="ghostnum">05</div>
-</div>
-<p class="note">Selected from a broader archive of volunteer projects created between 2020 and 2024.</p>
-<div class="sub resala-video-title">FEATURED VIDEO PRODUCTIONS</div>
-<div class="resala-featured-videos">
-<article class="resala-featured-item resala-featured-primary">
-<a class="resala-featured-pending resala-featured-with-video" href="https://drive.google.com/file/d/1J2_AulOzYcK54il94zohyDp9jH0EfiYH/view?usp=sharing" target="_blank" rel="noopener" aria-label="Watch Resala original song project on Google Drive">
-<video autoplay muted loop playsinline preload="metadata" poster="assets/resala-song-poster.jpg" aria-hidden="true"><source src="assets/resala-song-preview.mp4" type="video/mp4"></video>
-<span class="resala-featured-icon" aria-hidden="true">▶</span><span class="resala-featured-preview-label">WATCH FULL VIDEO ↗</span></a>
-<div class="resala-featured-copy"><span class="resala-featured-kicker">FEATURED PROJECT · RESALA OFFICIAL PAGE</span><h3>Original AI-Assisted Music Production</h3><p>Lyrics writing, musical direction and AI-assisted song creation, followed by complete video editing and post-production. Featured on Resala's official social media page with over 10 million followers.</p><div class="resala-featured-tags"><span>Lyrics Writing</span><span>Music Composition &amp; AI Production</span><span>Video Editing</span></div></div>
-</article>
-<article class="resala-featured-item resala-featured-vertical">
-<a class="resala-featured-pending resala-featured-with-video" href="https://drive.google.com/file/d/1sFAwt13Z2OAyux5UBSqwbd344nlpbPl0/view?usp=sharing" target="_blank" rel="noopener" aria-label="Watch Starville and Resala collaboration on Google Drive">
-<video autoplay muted loop playsinline preload="metadata" poster="assets/resala-starville-poster.jpg" aria-hidden="true"><source src="assets/resala-starville-preview.mp4" type="video/mp4"></video>
-<span class="resala-featured-icon" aria-hidden="true">▶</span><span class="resala-featured-preview-label">WATCH FULL VIDEO ↗</span></a>
-<div class="resala-featured-copy"><span class="resala-featured-kicker">BRAND COLLABORATION · STARVILLE × RESALA</span><h3>Starville × Resala — Video Production</h3><p>End-to-end video production for a skincare brand collaboration, from on-location videography and coverage to full editing and post-production.</p><div class="resala-featured-tags"><span>Videography</span><span>Event Coverage</span><span>Video Editing</span></div></div>
-</article>
-</div>
-<div class="sub resala-video-title resala-archive-title">MORE VIDEO EDITING</div>
-<div class="resala-videos">
-<a aria-label="Watch Resala video 01 on Google Drive" class="video-card active" href="https://drive.google.com/file/d/171elP5C284Dp1bdGFVlIzIGp0fkIe7Xa/view?usp=sharing" rel="noopener" target="_blank">
-<video autoplay="" loop="" muted="" playsinline="" poster="assets/resala-poster-01.jpg" preload="metadata">
-<source src="assets/resala-preview-01.mp4" type="video/mp4"/>
-</video>
-<div class="video-overlay">
-<span class="video-index">VIDEO 01</span>
-<span class="video-watch">WATCH FULL VIDEO ↗</span>
-</div>
-<div class="video-play">▶</div>
-</a>
-<a aria-label="Watch Resala video 02 on Google Drive" class="video-card active" href="https://drive.google.com/file/d/1QAcw3Yh6z4XbIWHelkOCBaCQHAhmPYU-/view?usp=sharing" rel="noopener" target="_blank">
-<video autoplay="" loop="" muted="" playsinline="" poster="assets/resala-poster-02.jpg" preload="metadata">
-<source src="assets/resala-preview-02.mp4" type="video/mp4"/>
-</video>
-<div class="video-overlay">
-<span class="video-index">VIDEO 02</span>
-<span class="video-watch">WATCH FULL VIDEO ↗</span>
-</div>
-<div class="video-play">▶</div>
-</a>
-<a aria-label="Watch Resala video 03 on Google Drive" class="video-card active" href="https://drive.google.com/file/d/1eukGm7ivrhOqTFlfOwKrwskmpmOssBq3/view?usp=sharing" rel="noopener" target="_blank">
-<video autoplay="" loop="" muted="" playsinline="" poster="assets/resala-poster-03.jpg" preload="metadata">
-<source src="assets/resala-preview-03.mp4" type="video/mp4"/>
-</video>
-<div class="video-overlay">
-<span class="video-index">VIDEO 03</span>
-<span class="video-watch">WATCH FULL VIDEO ↗</span>
-</div>
-<div class="video-play">▶</div>
-</a>
-</div>
-<div class="gallery-divider"></div>
-<div class="sub">SELECTED SOCIAL MEDIA DESIGN</div>
-<div class="resala-post-grid">
-<button class="media-card lightbox-trigger" data-src="assets/resala-new-01.png">
-<img alt="Resala social media design 01" loading="lazy" src="assets/resala-new-01.png"/><span>DESIGN 01</span>
-</button>
-<button class="media-card lightbox-trigger" data-src="assets/resala-new-02.png">
-<img alt="Resala social media design 02" loading="lazy" src="assets/resala-new-02.png"/><span>DESIGN 02</span>
-</button>
-<button class="media-card lightbox-trigger" data-src="assets/resala-new-03.png">
-<img alt="Resala social media design 03" loading="lazy" src="assets/resala-new-03.png"/><span>DESIGN 03</span>
-</button>
-<button class="media-card lightbox-trigger" data-src="assets/resala-new-04.png">
-<img alt="Resala social media design 04" loading="lazy" src="assets/resala-new-04.png"/><span>DESIGN 04</span>
-</button>
-<button class="media-card lightbox-trigger" data-src="assets/resala-new-05.png">
-<img alt="Resala social media design 05" loading="lazy" src="assets/resala-new-05.png"/><span>DESIGN 05</span>
-</button>
-<button class="media-card lightbox-trigger" data-src="assets/resala-new-06.png">
-<img alt="Resala social media design 06" loading="lazy" src="assets/resala-new-06.png"/><span>DESIGN 06</span>
-</button>
-</div>
-<button class="media-card resala-wide lightbox-trigger" data-src="assets/resala-01.webp">
-<img alt="Resala social media design 07" loading="lazy" src="assets/resala-01.webp"/>
-<span>DESIGN 07</span>
-</button>
-<div class="resala-square-grid">
-<button class="media-card lightbox-trigger" data-src="assets/resala-02.webp">
-<img alt="Resala social media design 08" loading="lazy" src="assets/resala-02.webp"/><span>DESIGN 08</span>
-</button>
-<button class="media-card lightbox-trigger" data-src="assets/resala-03.webp">
-<img alt="Resala social media design 09" loading="lazy" src="assets/resala-03.webp"/><span>DESIGN 09</span>
-</button>
-<button class="media-card lightbox-trigger" data-src="assets/resala-04.webp">
-<img alt="Resala social media design 10" loading="lazy" src="assets/resala-04.webp"/><span>DESIGN 10</span>
-</button>
-<button class="media-card lightbox-trigger" data-src="assets/resala-05.webp">
-<img alt="Resala social media design 11" loading="lazy" src="assets/resala-05.webp"/><span>DESIGN 11</span>
-</button>
-<button class="media-card lightbox-trigger" data-src="assets/resala-06.webp">
-<img alt="Resala social media design 12" loading="lazy" src="assets/resala-06.webp"/><span>DESIGN 12</span>
-</button>
-<button class="media-card lightbox-trigger" data-src="assets/resala-07.webp">
-<img alt="Resala social media design 13" loading="lazy" src="assets/resala-07.webp"/><span>DESIGN 13</span>
-</button>
-</div>
-<button class="media-card resala-wide lightbox-trigger" data-src="assets/resala-08.webp">
-<img alt="Resala social media design 14" loading="lazy" src="assets/resala-08.webp"/>
-<span>DESIGN 14</span>
-</button>
-</section>
-<section class="project wrap" id="waffle">
-<div class="phead">
-<div><div class="eyebrow">06 / BRAND PROJECT</div><h2 class="project-logo"><img alt="Waffle Master logo" src="assets/waffle-brand-chip.png"/></h2></div>
-<div class="meta"><small>CATEGORY</small><p>Food &amp; Beverage · Social Media Design · Brand Visuals</p></div>
-<div class="ghostnum">06</div>
-</div>
-<div class="sub">SELECTED BRAND &amp; SOCIAL MEDIA VISUALS</div>
-<button aria-label="Open Waffle Master cover fullscreen" class="media-card waffle-cover lightbox-trigger" data-src="assets/waffle-cover.webp">
-<img alt="Waffle Master brand cover visual" loading="lazy" src="assets/waffle-cover.webp"/>
-<span>BRAND COVER</span>
-</button>
-<div class="waffle-verticals">
-<button aria-label="Open Waffle Master waffle visual fullscreen" class="media-card lightbox-trigger" data-src="assets/waffle-waffle.webp">
-<img alt="Waffle Master waffle social media visual" loading="lazy" src="assets/waffle-waffle.webp"/>
-<span>WAFFLE VISUAL</span>
-</button>
-<button aria-label="Open Waffle Master pizza visual fullscreen" class="media-card lightbox-trigger" data-src="assets/waffle-pizza.webp">
-<img alt="Waffle Master pizza social media visual" loading="lazy" src="assets/waffle-pizza.webp"/>
-<span>PIZZA VISUAL</span>
-</button>
-</div>
-<div class="waffle-logo-wrap">
-<button aria-label="Open Waffle Master brand visual fullscreen" class="media-card waffle-logo lightbox-trigger" data-src="assets/waffle-logo.webp">
-<img alt="Waffle Master brand identity visual" loading="lazy" src="assets/waffle-logo.webp"/>
-<span>BRAND VISUAL</span>
-</button>
-</div>
-</section>
-<section class="contact wrap" id="contact">
-<div class="eyebrow">HAVE AN IDEA?</div>
-<h2>LET’S MAKE IT<br/><span>VISIBLE.</span></h2>
-<p>Available for full-time opportunities, freelance projects and creative collaborations.</p>
-<div class="actions">
-<a class="btn" href="mailto:mohamed.elaidy29@gmail.com">Email Me ↗</a>
-<a class="btn ghost" href="https://linkedin.com/in/mohamed-hisham-elaidy-b188532a1" rel="noopener" target="_blank">LinkedIn ↗</a>
-<a class="btn ghost" href="https://behance.net/mohamedelaidy3" rel="noopener" target="_blank">Behance ↗</a>
-<a class="btn ghost" href="assets/cv.pdf" rel="noopener" target="_blank">Download CV ↗</a>
-</div>
-<footer>
-<div><strong>Mohamed El-Aidy</strong><br/><span>Visual Designer &amp; Creative Image-Maker · Cairo, Egypt</span></div>
-<div>© 2026 MOHAMED EL-AIDY</div>
-</footer>
-</section>
+    </div>
+  </section>
+  <section class="work" id="work" aria-labelledby="work-title">
+    <div class="work-heading">
+      <h2 id="work-title">Selected work</h2>
+      <p>Explore the campaigns, design collections and films.</p>
+    </div>
+    <div class="work-viewport" aria-label="Project collections">
+      <div class="work-track">
+        <a class="work-card" href="ischool.html" data-title="iSchool" style="--art-position:45%">
+          <img class="work-cover" src="assets/covers/ischool.webp" alt="" loading="lazy" decoding="async">
+          <div class="work-copy">
+            <img class="work-logo" src="assets/ischool-logo.png" alt="" loading="lazy" decoding="async">
+            <h3>iSchool</h3>
+            <p>Education campaigns, social design and reel artwork.</p>
+            <span class="work-cta">View collection</span>
+          </div>
+        </a>
+        <a class="work-card" href="sarmd.html" data-title="SARMD" style="--art-position:42%">
+          <img class="work-cover" src="assets/covers/sarmd.webp" alt="" loading="lazy" decoding="async">
+          <div class="work-copy">
+            <img class="work-logo" src="assets/sarmd-logo.png" alt="" loading="lazy" decoding="async">
+            <h3>SARMD</h3>
+            <p>Product-led campaigns for wood and metal finishes.</p>
+            <span class="work-cta">View collection</span>
+          </div>
+        </a>
+        <a class="work-card" href="resala.html" data-title="Resala" style="--art-position:42%">
+          <img class="work-cover" src="assets/covers/resala.webp" alt="" loading="lazy" decoding="async">
+          <div class="work-copy">
+            <img class="work-logo" src="assets/resala-logo.png" alt="" loading="lazy" decoding="async">
+            <h3>Resala</h3>
+            <p>Charity campaigns, on-location production and video editing.</p>
+            <span class="work-cta">View collection</span>
+          </div>
+        </a>
+        <a class="work-card" href="sanosan.html" data-title="Sanosan Baby" style="--art-position:45%">
+          <img class="work-cover" src="assets/covers/sanosan.webp" alt="" loading="lazy" decoding="async">
+          <div class="work-copy">
+            <img class="work-logo" src="assets/covers/sanosan-mark.webp" alt="" loading="lazy" decoding="async">
+            <h3>Sanosan Baby</h3>
+            <p>A self-initiated packaging and campaign concept across three products.</p>
+            <span class="work-cta">View collection</span>
+          </div>
+        </a>
+        <a class="work-card" href="elan-residences.html" data-title="ÉLAN Residences" style="--art-position:46%">
+          <img class="work-cover" src="assets/covers/elan-residences.webp" alt="" loading="lazy" decoding="async">
+          <div class="work-copy">
+            <img class="work-logo" src="assets/covers/elan-mark.webp" alt="" loading="lazy" decoding="async">
+            <h3>ÉLAN Residences</h3>
+            <p>A launch campaign for an imagined New Cairo development.</p>
+            <span class="work-cta">View collection</span>
+          </div>
+        </a>
+        <a class="work-card" href="traco.html" data-title="TRACO" style="--art-position:42%">
+          <img class="work-cover" src="assets/covers/traco.webp" alt="" loading="lazy" decoding="async">
+          <div class="work-copy">
+            <img class="work-logo" src="assets/traco-logo.png" alt="" loading="lazy" decoding="async">
+            <h3>TRACO</h3>
+            <p>B2B advertising and social media visuals.</p>
+            <span class="work-cta">View collection</span>
+          </div>
+        </a>
+        <a class="work-card" href="tjt.html" data-title="TJT Online Magazine" style="--art-position:35%">
+          <img class="work-cover" src="assets/covers/tjt.webp" alt="" loading="lazy" decoding="async">
+          <div class="work-copy">
+            <img class="work-logo" src="assets/tjt-logo.png" alt="" loading="lazy" decoding="async">
+            <h3>TJT Online Magazine</h3>
+            <p>Editorial video editing and selected film previews.</p>
+            <span class="work-cta">View collection</span>
+          </div>
+        </a>
+        <a class="work-card" href="waffle.html" data-title="Waffle Master" style="--art-position:35%">
+          <img class="work-cover" src="assets/covers/waffle.webp" alt="" loading="lazy" decoding="async">
+          <div class="work-copy">
+            <img class="work-logo" src="assets/waffle-brand-chip.png" alt="" loading="lazy" decoding="async">
+            <h3>Waffle Master</h3>
+            <p>Food and beverage brand visuals and social design.</p>
+            <span class="work-cta">View collection</span>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="work-controls" hidden>
+      <button type="button" data-move="-1">Previous</button>
+      <button type="button" class="work-toggle">Pause</button>
+      <button type="button" data-move="1">Next</button>
+    </div>
+  </section>
+  <footer class="portfolio-footer" id="contact">
+    <h2>Get in touch</h2>
+    <div class="footer-links">
+      <a href="mailto:mohamed.elaidy29@gmail.com">Email</a>
+      <a href="https://linkedin.com/in/mohamed-hisham-elaidy-b188532a1">LinkedIn</a>
+      <a href="assets/cv.pdf" download="Mohamed_El_Aidy_CV.pdf">Download CV</a>
+    </div>
+  </footer>
 </main>
-<!-- Fullscreen artwork viewer -->
-<div aria-hidden="true" class="lightbox" id="lightbox">
-<div class="lightbox-topbar">
-<button aria-label="Back to portfolio" class="lightbox-back" type="button">← BACK</button>
-<div class="lightbox-hint">ESC OR BROWSER BACK TO CLOSE</div>
-<button aria-label="Close preview" class="lightbox-close" type="button">×</button>
-</div>
-<div class="lightbox-stage">
-<img alt="" id="lightbox-image"/>
-</div>
-</div>
-<script src="script.js"></script>
+<script>
+  const opening = document.querySelector(".opening");
+  const stage = document.querySelector(".stage");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const caption = document.querySelector(".caption");
+  const tools = Array.from(document.querySelectorAll(".tool"), icon => ({
+    icon,
+    delay: Number(icon.dataset.delay),
+    side: parseFloat(icon.style.getPropertyValue("--desktop-x")) < 50 ? -1 : 1
+  }));
+  let pendingFrame = 0;
+
+  function easeBetween(progress, start, end) {
+    const fraction = Math.max(0, Math.min(1, (progress - start) / (end - start)));
+    return fraction * fraction * (3 - 2 * fraction);
+  }
+
+  function paintScene() {
+    pendingFrame = 0;
+    const scrollRange = Math.max(1, opening.offsetHeight - stage.offsetHeight);
+    const progress = -opening.getBoundingClientRect().top / scrollRange;
+    const reveal = reducedMotion.matches ? 1 : easeBetween(progress, .02, .48);
+    const exit = reducedMotion.matches ? 0 : easeBetween(progress, .76, 1.02);
+
+    stage.style.setProperty("--reveal", reveal);
+    stage.style.setProperty("--exit", exit);
+    stage.style.setProperty("--slide", `${(1 - reveal) * 28}px`);
+    stage.style.setProperty("--drop", `${(1 - reveal) * 24}px`);
+    stage.style.setProperty("--lift", `${-exit * stage.offsetHeight * .22}px`);
+    stage.style.setProperty("--departure", `${exit * stage.clientWidth * .12}px`);
+    stage.style.setProperty("--glow-shift", `${exit * 150}px`);
+    for (const {icon, delay, side} of tools) {
+      const spread = reducedMotion.matches ? 1 : easeBetween(progress, .04 + delay, .26 + delay);
+      icon.style.setProperty("--spread", spread);
+      icon.style.setProperty("--side", side);
+      icon.style.setProperty("--visibility", Math.min(1, spread * 2.4));
+    }
+
+    const nextStop = reveal >= .97 ? "#experience" : "#reveal";
+    if (caption.getAttribute("href") !== nextStop) {
+      caption.setAttribute("href", nextStop);
+      caption.textContent = nextStop === "#experience" ? "Continue to experience" : "Scroll to explore";
+    }
+    stage.style.setProperty("--scale", 1 + (1 - reveal) * .04);
+  }
+
+  function schedulePaint() {
+    if (!pendingFrame) pendingFrame = requestAnimationFrame(paintScene);
+  }
+
+  window.addEventListener("scroll", schedulePaint, { passive: true });
+  window.addEventListener("resize", schedulePaint);
+  reducedMotion.addEventListener("change", schedulePaint);
+  paintScene();
+
+  if (!reducedMotion.matches && "IntersectionObserver" in window) {
+    const experience = document.querySelector(".experience");
+    const entrance = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("is-revealed");
+        entrance.unobserve(entry.target);
+      }
+    }, { rootMargin: "0px 0px -7% 0px", threshold: 0.08 });
+
+    experience.classList.add("motion-enabled");
+    for (const sectionItem of experience.querySelectorAll(".experience-rise")) {
+      entrance.observe(sectionItem);
+    }
+  }
+</script>
+<script src="carousel.js"></script>
 </body>
 </html>

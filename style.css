@@ -320,7 +320,7 @@ body.lightbox-open{overflow:hidden}
 .sarmd-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
 .sarmd-gallery .media-card{width:100%}
 .sarmd-gallery .media-card img{width:100%;aspect-ratio:4/5;object-fit:cover}
-@media(max-width:560px){.clients strong.client-logo-sarmd img{height:39px;max-width:185px}#sarmd .project-logo img{max-height:74px}.sarmd-description{font-size:14px;margin:-24px 0 36px}.sarmd-gallery{gap:10px}}
+@media(max-width:560px){.clients strong.client-logo-sarmd img{height:39px;max-width:185px}#sarmd .project-logo img{max-height:74px;max-width:100%}.sarmd-description{font-size:14px;margin:-24px 0 36px}.sarmd-gallery{gap:10px}}
 
 /* Resala 2026 featured videos: full videos open on Drive; add real mp4 preview later */
 .resala-featured-videos{display:grid;gap:20px;margin-bottom:54px}
@@ -372,4 +372,236 @@ body.lightbox-open{overflow:hidden}
 }
 @media(max-width:560px){
   .resala-post-grid{grid-template-columns:1fr 1fr;gap:10px}
+}
+
+/* Concept projects */
+.collections {
+  padding: 8px 0 24px;
+  scroll-margin-top: 100px;
+}
+.collections h2 {
+  margin: 0 0 24px;
+  font-size: clamp(32px, 5vw, 54px);
+  line-height: 1;
+  letter-spacing: -.045em;
+}
+.collection-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2.4vw, 26px);
+}
+.collection-baby {
+  --collection-accent: #c5d6ff;
+  --collection-panel: #171a2d;
+  --collection-border: #313651;
+}
+.collection-estate {
+  --collection-accent: #eed2a6;
+  --collection-panel: #211e17;
+  --collection-border: #40382a;
+}
+.collection-card {
+  display: block;
+  background: var(--collection-panel);
+  border: 1px solid var(--collection-border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color .2s ease;
+}
+.collection-card:hover {
+  border-color: var(--collection-accent);
+}
+.collection-cover {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+  overflow: hidden;
+  background: var(--collection-border);
+}
+.collection-cover img,
+.collection-hero-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.collection-card-copy {
+  padding: clamp(18px, 3vw, 30px);
+}
+.collection-card-copy h3 {
+  margin: 0 0 4px;
+  font-size: clamp(26px, 3.6vw, 41px);
+  line-height: 1.04;
+  letter-spacing: -.035em;
+}
+.collection-card-copy p {
+  margin: 0 0 18px;
+  color: var(--muted);
+}
+.collection-link,
+.collection-back {
+  color: var(--collection-accent);
+  text-decoration: underline;
+  text-decoration-color: var(--collection-accent);
+  text-underline-offset: .28em;
+  font-size: 14px;
+  font-weight: 700;
+}
+.collection-card:focus-visible,
+.collection-page :is(a, button):focus-visible {
+  outline: 2px solid var(--collection-accent);
+  outline-offset: 4px;
+}
+.collection-main {
+  padding-top: 32px;
+}
+.collection-hero {
+  margin-top: 23px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .72fr);
+  align-items: center;
+  border: 1px solid var(--collection-border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--collection-panel);
+}
+.collection-intro {
+  padding: clamp(24px, 5.3vw, 70px);
+}
+.collection-label {
+  margin: 0 0 16px;
+  color: var(--collection-accent);
+  font-size: 14px;
+  font-weight: 700;
+}
+.collection-intro h1 {
+  margin: 0;
+  font-size: clamp(48px, 7.5vw, 105px);
+  letter-spacing: -.065em;
+  line-height: .94;
+  text-wrap: balance;
+}
+.collection-page.collection-estate .collection-intro h1 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -.055em;
+}
+.collection-headline {
+  margin: 22px 0 10px;
+  color: var(--collection-accent);
+  font-size: clamp(20px, 3vw, 29px);
+  line-height: 1.15;
+}
+.collection-description {
+  max-width: 52ch;
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+#artwork {
+  margin-top: clamp(42px, 6vw, 78px);
+  scroll-margin-top: 105px;
+}
+.collection-group + .collection-group {
+  margin-top: clamp(38px, 6vw, 72px);
+}
+.collection-group h2 {
+  font-size: clamp(25px, 4vw, 38px);
+  letter-spacing: -.035em;
+  margin: 0 0 16px;
+}
+.collection-artworks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 22px);
+}
+.collection-artworks-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.collection-artwork {
+  margin: 0;
+}
+.collection-artwork .media-card::after {
+  content: "View fullscreen";
+}
+.collection-artwork figcaption {
+  padding: 10px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.collection-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 24px 0 55px;
+  margin-top: 56px;
+  border-top: 1px solid var(--edge);
+}
+.collection-lightbox .lightbox-topbar {
+  flex: 0 0 64px;
+}
+.collection-lightbox .lightbox-stage img {
+  max-height: 100%;
+}
+.collection-viewer-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 8px 12px 16px;
+}
+.collection-viewer-controls button {
+  cursor: pointer;
+  min-height: 44px;
+  padding: 8px 14px;
+  background: var(--collection-panel);
+  color: var(--text);
+  border: 1px solid var(--collection-border);
+  border-radius: 6px;
+}
+.collection-viewer-controls button:hover {
+  border-color: var(--collection-accent);
+}
+.collection-viewer-position {
+  min-width: 48px;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+@media (max-width: 900px) {
+  .nav nav a.collections-nav {
+    display: inline-block;
+  }
+}
+@media (max-width: 740px) {
+  .collection-hero {
+    grid-template-columns: 1fr;
+  }
+  .collection-hero-image {
+    width: min(100%, 450px);
+    margin-inline: auto;
+  }
+  .collection-artworks-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .navin:has(.collections-nav) .brand img {
+    max-width: 35vw;
+  }
+  .nav nav:has(.collections-nav) {
+    gap: 12px;
+  }
+  .collection-cards,
+  .collection-artworks-3 {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .collection-card,
+  .collection-artwork img {
+    transition: none;
+  }
 }
